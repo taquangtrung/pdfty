@@ -1,0 +1,36 @@
+# What `cargo deny check` allows into the build: every dependency is
+# permissively licensed, comes from crates.io, and has no open advisory.
+
+[graph]
+all-features = true
+# The benchmark harness pulls in the rival crates it measures; it ships nothing.
+exclude = ["pdfty-bench"]
+
+[advisories]
+yanked = "deny"
+
+[licenses]
+# Permissive licenses only, so pdfty stays usable under MIT or Apache-2.0;
+# BSD-3-Clause and OFL-1.1 cover the substitute fonts and CMaps pdfty bundles.
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "MIT",
+    "OFL-1.1",
+    "Unicode-3.0",
+    "Zlib",
+]
+confidence-threshold = 0.9
+
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "deny"
+wildcards = "deny"
+
+[sources]
+unknown-git = "deny"
+unknown-registry = "deny"

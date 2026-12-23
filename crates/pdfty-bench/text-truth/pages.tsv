@@ -1,0 +1,4 @@
+# The hand-checked pages of the text ground truth; see README.md.
+# Columns: the page id, its file under crates/pdfty-bench/corpora, the file's SHA-256,
+# the page from 1, its categories, and who checked it and when.
+id	file	sha256	page	categories	checked

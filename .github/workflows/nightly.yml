@@ -1,0 +1,47 @@
+# The long run, started by hand: every fuzz target for half an hour from a
+# corpus that grows from run to run, and the comparison on both generated
+# sets.
+
+name: Nightly
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  fuzz:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [open, rewrite, filters, ops, draw, rasterize, font, image, edit]
+    env:
+      # Seconds each target runs; the nine take four and a half hours in all.
+      FUZZ_SECONDS: 1800
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - run: cargo install cargo-fuzz --locked
+      - name: The corpus of the last nights
+        uses: actions/cache@v4
+        with:
+          path: fuzz/corpus/${{ matrix.target }}
+          key: fuzz-${{ matrix.target }}-${{ github.run_id }}
+          restore-keys: fuzz-${{ matrix.target }}-
+      # The committed seeds start the corpus where no night has yet.
+      - run: mkdir -p fuzz/corpus && cp -r fuzz/seeds/* fuzz/corpus/
+      - run: cargo fuzz run ${{ matrix.target }} -- -max_total_time=$FUZZ_SECONDS -rss_limit_mb=2048 -timeout=10
+      - name: What crashed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crash-${{ matrix.target }}
+          path: fuzz/artifacts/${{ matrix.target }}
+
+  compare:
+    uses: ./.github/workflows/compare.yml
+    with:
+      sets: performance,hostile

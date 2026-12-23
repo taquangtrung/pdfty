@@ -1,0 +1,23 @@
+[package]
+name = "pdfty-cli"
+description = "Inspect, check, rewrite, merge and split PDFs from the command line"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+pdfty.workspace = true
+
+[[bin]]
+name = "pdfty"
+path = "src/main.rs"
+# Its docs would land where the library's do, as both are named pdfty.
+doc = false

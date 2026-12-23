@@ -1,0 +1,71 @@
+[package]
+name = "pdfty"
+description = "Nifty PDFs in pure Rust: read, render, extract text, edit and write"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+# The bundled substitute fonts and CMaps: BSD-3-Clause, and OFL-1.1 for the
+# CJK Latin face. The bundled press profile: CC0-1.0.
+license = "(MIT OR Apache-2.0) AND BSD-3-Clause AND CC0-1.0 AND OFL-1.1"
+repository.workspace = true
+readme.workspace = true
+keywords = ["pdf", "parser", "render", "text-extraction", "document"]
+categories = ["parser-implementations", "encoding"]
+# These tests check the output in an external reader that only the repository runs.
+exclude = ["tests/encrypted", "tests/encryption.rs"]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lints]
+workspace = true
+
+[features]
+cjk-cmaps = ["content"]
+codecs = ["content"]
+content = ["dep:jpeg-decoder", "dep:skrifa", "dep:zune-jpeg"]
+edit = ["content", "dep:harfrust", "dep:subsetter"]
+render = ["dep:vello_cpu", "standard-fonts"]
+standard-fonts = ["content"]
+
+[dependencies]
+aes.workspace = true
+bytes.workspace = true
+cbc.workspace = true
+foldhash.workspace = true
+getrandom.workspace = true
+harfrust = { workspace = true, optional = true }
+indexmap.workspace = true
+jpeg-decoder = { workspace = true, optional = true }
+md-5.workspace = true
+miniz_oxide.workspace = true
+rc4.workspace = true
+sha2.workspace = true
+skrifa = { workspace = true, optional = true }
+subsetter = { workspace = true, optional = true }
+thiserror.workspace = true
+vello_cpu = { workspace = true, optional = true }
+zune-jpeg = { workspace = true, optional = true }
+
+[dev-dependencies]
+proptest.workspace = true
+
+# Browsers have no OS random source; wasm builds draw on the JavaScript one.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { workspace = true, features = ["wasm_js"] }
+
+[[example]]
+name = "build_document"
+required-features = ["edit"]
+
+[[example]]
+name = "embed_font"
+required-features = ["edit"]
+
+[[test]]
+name = "device"
+required-features = ["standard-fonts"]
+
+[[test]]
+name = "tiles"
+required-features = ["render"]

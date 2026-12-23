@@ -1,0 +1,67 @@
+# The comparison with the rival crates on the generated sets, and its gate
+# against the last release's results. Runs on every change to `main` (the
+# performance set) and nightly (both sets); see `ci.yml` and `nightly.yml`.
+
+name: Compare
+
+on:
+  workflow_call:
+    inputs:
+      sets:
+        description: The generated sets to compare on, comma-separated.
+        type: string
+        default: performance
+  workflow_dispatch:
+    inputs:
+      sets:
+        description: The generated sets to compare on, comma-separated.
+        type: string
+        default: performance
+
+concurrency:
+  group: compare-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    env:
+      SETS: ${{ inputs.sets }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      # MuPDF judges the pages and the drawings, PDFium the drawings, qpdf
+      # the structure of what was written.
+      - name: The judges
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mupdf-tools qpdf
+          python -m pip install --break-system-packages pypdfium2 pillow
+      - name: The generated sets
+        run: cargo pdfty-bench make-corpus corpus
+      # The gate holds each set's summary against the release's, the one
+      # kept under crates/pdfty-bench/results/<version>; a version without results yet
+      # is compared but not gated.
+      - name: The comparison and the gate
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
+          failed=0
+          for set in $(echo "$SETS" | tr ',' ' '); do
+            cargo pdfty-bench compare "corpus/$set" --label "phase1-$set" \
+              --partner corpus/performance/00001-pages-incremental.pdf --out "results/$set"
+            baseline="crates/pdfty-bench/results/$version/phase1-$set.summary"
+            if [ -f "$baseline" ]; then
+              cargo pdfty-bench gate "results/$set/phase1-$set.summary" "$baseline" --out "results/$set/gate.md" || failed=1
+            else
+              echo "::notice::No release results to gate against: $baseline"
+            fi
+          done
+          exit $failed
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: comparison
+          path: results/

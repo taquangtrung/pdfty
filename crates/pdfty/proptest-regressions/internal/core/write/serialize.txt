@@ -1,0 +1,8 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 3329bb4c678699bb8a7d8bc6d9f67095835da2084537f7d0c44f26ce5a4ee195 # shrinks to object = Integer(0)
+cc 3849127e40ef9f23d1caaf40aa96127a57a371bf0b76e28bf9bdd7487b2f2b4c # shrinks to object = Dictionary(Dictionary({Name([0]): Real(27796.0)}))

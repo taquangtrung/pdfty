@@ -1,0 +1,21 @@
+[package]
+name = "pdfty-bench"
+version = "0.0.0"
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+bytes.workspace = true
+clap.workspace = true
+hayro = "=0.10.0"
+lopdf = "=0.48.0"
+miniz_oxide.workspace = true
+pdf = "=0.10.0"
+pdf_oxide = { version = "=0.3.78", default-features = false, features = ["rendering"] }
+# The substitutes for fonts a file does not embed, which the drawings are judged with.
+pdfty = { workspace = true, features = ["cjk-cmaps", "codecs", "render", "standard-fonts"] }
+sha2.workspace = true
+thiserror.workspace = true
+

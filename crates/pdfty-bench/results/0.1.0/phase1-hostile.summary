@@ -1,0 +1,221 @@
+Incremental save	pdfty	prefix_num	15
+Incremental save	pdfty	prefix_den	27
+Incremental save	pdfty	valid_num	18
+Incremental save	pdfty	valid_den	27
+Incremental save	pdfty	count_num	27
+Incremental save	pdfty	count_den	27
+Incremental save	pdfty	ok	27
+Incremental save	pdfty	errors	0
+Incremental save	pdfty	crashes	0
+Incremental save	pdfty	timeouts	0
+Incremental save	pdfty	median_ms	0.573
+Incremental save	pdfty	p95_ms	43.353
+Incremental save	pdfty	median_peak_mb	7.457
+Incremental save	lopdf 0.48	prefix_num	26
+Incremental save	lopdf 0.48	prefix_den	27
+Incremental save	lopdf 0.48	valid_num	6
+Incremental save	lopdf 0.48	valid_den	27
+Incremental save	lopdf 0.48	count_num	17
+Incremental save	lopdf 0.48	count_den	27
+Incremental save	lopdf 0.48	ok	26
+Incremental save	lopdf 0.48	errors	1
+Incremental save	lopdf 0.48	crashes	0
+Incremental save	lopdf 0.48	timeouts	0
+Incremental save	lopdf 0.48	median_ms	2.963
+Incremental save	lopdf 0.48	p95_ms	55.814
+Incremental save	lopdf 0.48	median_peak_mb	8.879
+Incremental save	pdf 0.10	prefix_num	14
+Incremental save	pdf 0.10	prefix_den	27
+Incremental save	pdf 0.10	valid_num	0
+Incremental save	pdf 0.10	valid_den	27
+Incremental save	pdf 0.10	count_num	14
+Incremental save	pdf 0.10	count_den	27
+Incremental save	pdf 0.10	ok	14
+Incremental save	pdf 0.10	errors	13
+Incremental save	pdf 0.10	crashes	0
+Incremental save	pdf 0.10	timeouts	0
+Incremental save	pdf 0.10	median_ms	0.593
+Incremental save	pdf 0.10	p95_ms	62.039
+Incremental save	pdf 0.10	median_peak_mb	7.707
+Merge	pdfty	count_num	26
+Merge	pdfty	count_den	27
+Merge	pdfty	valid_num	19
+Merge	pdfty	valid_den	27
+Merge	pdfty	ok	27
+Merge	pdfty	errors	0
+Merge	pdfty	crashes	0
+Merge	pdfty	timeouts	0
+Merge	pdfty	median_ms	0.684
+Merge	pdfty	p95_ms	42.340
+Merge	pdfty	median_peak_mb	7.562
+Merge	pdf_oxide 0.3	count_num	26
+Merge	pdf_oxide 0.3	count_den	27
+Merge	pdf_oxide 0.3	valid_num	14
+Merge	pdf_oxide 0.3	valid_den	27
+Merge	pdf_oxide 0.3	ok	26
+Merge	pdf_oxide 0.3	errors	1
+Merge	pdf_oxide 0.3	crashes	0
+Merge	pdf_oxide 0.3	timeouts	0
+Merge	pdf_oxide 0.3	median_ms	2.143
+Merge	pdf_oxide 0.3	p95_ms	56.453
+Merge	pdf_oxide 0.3	median_peak_mb	9.531
+Open	pdfty	count_num	26
+Open	pdfty	count_den	27
+Open	pdfty	size_num	25
+Open	pdfty	size_den	27
+Open	pdfty	ok	27
+Open	pdfty	errors	0
+Open	pdfty	crashes	0
+Open	pdfty	timeouts	0
+Open	pdfty	median_ms	0.331
+Open	pdfty	p95_ms	41.281
+Open	pdfty	median_peak_mb	7.391
+Open	lopdf 0.48	count_num	25
+Open	lopdf 0.48	count_den	27
+Open	lopdf 0.48	size_num	24
+Open	lopdf 0.48	size_den	27
+Open	lopdf 0.48	ok	26
+Open	lopdf 0.48	errors	1
+Open	lopdf 0.48	crashes	0
+Open	lopdf 0.48	timeouts	0
+Open	lopdf 0.48	median_ms	2.938
+Open	lopdf 0.48	p95_ms	56.608
+Open	lopdf 0.48	median_peak_mb	8.582
+Open	pdf 0.10	count_num	13
+Open	pdf 0.10	count_den	27
+Open	pdf 0.10	size_num	12
+Open	pdf 0.10	size_den	27
+Open	pdf 0.10	ok	13
+Open	pdf 0.10	errors	14
+Open	pdf 0.10	crashes	0
+Open	pdf 0.10	timeouts	0
+Open	pdf 0.10	median_ms	0.334
+Open	pdf 0.10	p95_ms	79.860
+Open	pdf 0.10	median_peak_mb	7.570
+Open	pdf_oxide 0.3	count_num	26
+Open	pdf_oxide 0.3	count_den	27
+Open	pdf_oxide 0.3	size_num	24
+Open	pdf_oxide 0.3	size_den	27
+Open	pdf_oxide 0.3	ok	26
+Open	pdf_oxide 0.3	errors	1
+Open	pdf_oxide 0.3	crashes	0
+Open	pdf_oxide 0.3	timeouts	0
+Open	pdf_oxide 0.3	median_ms	0.976
+Open	pdf_oxide 0.3	p95_ms	57.624
+Open	pdf_oxide 0.3	median_peak_mb	8.547
+Draw	pdfty	pass_num	65
+Draw	pdfty	pass_den	69
+Draw	pdfty	fail_num	4
+Draw	pdfty	fail_den	69
+Draw	pdfty	ok	69
+Draw	pdfty	errors	0
+Draw	pdfty	crashes	0
+Draw	pdfty	timeouts	0
+Draw	pdfty	median_ms	14.747
+Draw	pdfty	p95_ms	51.364
+Draw	pdfty	median_peak_mb	23.414
+Draw	hayro 0.10	pass_num	10
+Draw	hayro 0.10	pass_den	69
+Draw	hayro 0.10	fail_num	59
+Draw	hayro 0.10	fail_den	69
+Draw	hayro 0.10	ok	64
+Draw	hayro 0.10	errors	5
+Draw	hayro 0.10	crashes	0
+Draw	hayro 0.10	timeouts	0
+Draw	hayro 0.10	median_ms	12.785
+Draw	hayro 0.10	p95_ms	29.332
+Draw	hayro 0.10	median_peak_mb	24.652
+Draw	pdf_oxide 0.3	pass_num	9
+Draw	pdf_oxide 0.3	pass_den	69
+Draw	pdf_oxide 0.3	fail_num	60
+Draw	pdf_oxide 0.3	fail_den	69
+Draw	pdf_oxide 0.3	ok	63
+Draw	pdf_oxide 0.3	errors	5
+Draw	pdf_oxide 0.3	crashes	1
+Draw	pdf_oxide 0.3	timeouts	0
+Draw	pdf_oxide 0.3	median_ms	39.218
+Draw	pdf_oxide 0.3	p95_ms	44.236
+Draw	pdf_oxide 0.3	median_peak_mb	29.395
+Full rewrite	pdfty	valid_num	22
+Full rewrite	pdfty	valid_den	27
+Full rewrite	pdfty	count_num	26
+Full rewrite	pdfty	count_den	27
+Full rewrite	pdfty	ok	27
+Full rewrite	pdfty	errors	0
+Full rewrite	pdfty	crashes	0
+Full rewrite	pdfty	timeouts	0
+Full rewrite	pdfty	median_ms	0.420
+Full rewrite	pdfty	p95_ms	45.088
+Full rewrite	pdfty	median_peak_mb	7.457
+Full rewrite	lopdf 0.48	valid_num	15
+Full rewrite	lopdf 0.48	valid_den	27
+Full rewrite	lopdf 0.48	count_num	26
+Full rewrite	lopdf 0.48	count_den	27
+Full rewrite	lopdf 0.48	ok	26
+Full rewrite	lopdf 0.48	errors	1
+Full rewrite	lopdf 0.48	crashes	0
+Full rewrite	lopdf 0.48	timeouts	0
+Full rewrite	lopdf 0.48	median_ms	2.866
+Full rewrite	lopdf 0.48	p95_ms	50.586
+Full rewrite	lopdf 0.48	median_peak_mb	8.820
+Full rewrite	pdf 0.10	valid_num	0
+Full rewrite	pdf 0.10	valid_den	27
+Full rewrite	pdf 0.10	count_num	13
+Full rewrite	pdf 0.10	count_den	27
+Full rewrite	pdf 0.10	ok	13
+Full rewrite	pdf 0.10	errors	14
+Full rewrite	pdf 0.10	crashes	0
+Full rewrite	pdf 0.10	timeouts	0
+Full rewrite	pdf 0.10	median_ms	0.462
+Full rewrite	pdf 0.10	p95_ms	88.651
+Full rewrite	pdf 0.10	median_peak_mb	7.641
+Full rewrite	pdf_oxide 0.3	valid_num	20
+Full rewrite	pdf_oxide 0.3	valid_den	27
+Full rewrite	pdf_oxide 0.3	count_num	26
+Full rewrite	pdf_oxide 0.3	count_den	27
+Full rewrite	pdf_oxide 0.3	ok	26
+Full rewrite	pdf_oxide 0.3	errors	1
+Full rewrite	pdf_oxide 0.3	crashes	0
+Full rewrite	pdf_oxide 0.3	timeouts	0
+Full rewrite	pdf_oxide 0.3	median_ms	1.203
+Full rewrite	pdf_oxide 0.3	p95_ms	56.355
+Full rewrite	pdf_oxide 0.3	median_peak_mb	9.367
+Split	pdfty	size_num	24
+Split	pdfty	size_den	27
+Split	pdfty	valid_num	22
+Split	pdfty	valid_den	27
+Split	pdfty	count_num	27
+Split	pdfty	count_den	27
+Split	pdfty	ok	27
+Split	pdfty	errors	0
+Split	pdfty	crashes	0
+Split	pdfty	timeouts	0
+Split	pdfty	median_ms	0.495
+Split	pdfty	p95_ms	43.789
+Split	pdfty	median_peak_mb	7.480
+Split	lopdf 0.48	size_num	23
+Split	lopdf 0.48	size_den	27
+Split	lopdf 0.48	valid_num	15
+Split	lopdf 0.48	valid_den	27
+Split	lopdf 0.48	count_num	25
+Split	lopdf 0.48	count_den	27
+Split	lopdf 0.48	ok	26
+Split	lopdf 0.48	errors	1
+Split	lopdf 0.48	crashes	0
+Split	lopdf 0.48	timeouts	0
+Split	lopdf 0.48	median_ms	3.106
+Split	lopdf 0.48	p95_ms	53.426
+Split	lopdf 0.48	median_peak_mb	8.797
+Split	pdf_oxide 0.3	size_num	23
+Split	pdf_oxide 0.3	size_den	27
+Split	pdf_oxide 0.3	valid_num	20
+Split	pdf_oxide 0.3	valid_den	27
+Split	pdf_oxide 0.3	count_num	26
+Split	pdf_oxide 0.3	count_den	27
+Split	pdf_oxide 0.3	ok	26
+Split	pdf_oxide 0.3	errors	1
+Split	pdf_oxide 0.3	crashes	0
+Split	pdf_oxide 0.3	timeouts	0
+Split	pdf_oxide 0.3	median_ms	1.305
+Split	pdf_oxide 0.3	p95_ms	58.273
+Split	pdf_oxide 0.3	median_peak_mb	9.535

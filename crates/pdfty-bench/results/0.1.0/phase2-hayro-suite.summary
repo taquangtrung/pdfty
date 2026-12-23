@@ -1,0 +1,22 @@
+Draw	pdfty	pass_num	2137
+Draw	pdfty	pass_den	2313
+Draw	pdfty	fail_num	176
+Draw	pdfty	fail_den	2313
+Draw	pdfty	ok	2307
+Draw	pdfty	errors	6
+Draw	pdfty	crashes	0
+Draw	pdfty	timeouts	0
+Draw	pdfty	median_ms	15.200
+Draw	pdfty	p95_ms	144.082
+Draw	pdfty	median_peak_mb	24.477
+Draw	hayro 0.10	pass_num	1659
+Draw	hayro 0.10	pass_den	2313
+Draw	hayro 0.10	fail_num	654
+Draw	hayro 0.10	fail_den	2313
+Draw	hayro 0.10	ok	2306
+Draw	hayro 0.10	errors	3
+Draw	hayro 0.10	crashes	3
+Draw	hayro 0.10	timeouts	1
+Draw	hayro 0.10	median_ms	14.941
+Draw	hayro 0.10	p95_ms	110.949
+Draw	hayro 0.10	median_peak_mb	25.949

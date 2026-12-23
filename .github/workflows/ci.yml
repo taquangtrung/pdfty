@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: -D warnings
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --all-features
+      - run: cargo test --workspace --all-features
+      - run: cargo doc --workspace --all-features --no-deps --lib
+        env:
+          RUSTDOCFLAGS: -D warnings
+      # The fuzz targets are a workspace of their own, which the steps above miss.
+      - run: cargo fmt --manifest-path fuzz/Cargo.toml --check
+      - run: cargo clippy --manifest-path fuzz/Cargo.toml --all-targets
+      - run: cargo test --manifest-path fuzz/Cargo.toml --lib
+
+  # Each feature alone, so one that only builds beside another is caught.
+  features:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo test -p pdfty
+      - run: cargo test -p pdfty --features content
+      - run: cargo test -p pdfty --features standard-fonts
+      - run: cargo test -p pdfty --features edit
+
+  # Licenses, sources, duplicate versions and advisories, by deny.toml.
+  deny:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: EmbarkStudios/cargo-deny-action@v2
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.92
+      - run: cargo test -p pdfty -p pdfty-cli
+      - run: cargo test -p pdfty -p pdfty-cli --all-features
+
+  wasm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - run: cargo build --target wasm32-unknown-unknown -p pdfty --all-features
+
+  # The Phase 1 comparison, against the rival crates and the last
+  # release's results.
+  compare:
+    uses: ./.github/workflows/compare.yml
+    with:
+      sets: performance
+
+  # A short smoke run of every target, from the committed seeds, under a
+  # memory cap and a per-input time limit.
+  fuzz:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [open, rewrite, filters, ops, draw, rasterize, font, image, edit]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@nightly
+      - run: cargo install cargo-fuzz --locked
+      - run: mkdir -p fuzz/corpus && cp -r fuzz/seeds/* fuzz/corpus/
+      - run: cargo fuzz run ${{ matrix.target }} -- -max_total_time=120 -rss_limit_mb=2048 -timeout=10
+      - name: What crashed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crash-${{ matrix.target }}
+          path: fuzz/artifacts/${{ matrix.target }}

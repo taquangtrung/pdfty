@@ -1,0 +1,75 @@
+# Pages that differ from both references for a reason that stands; see
+# crates/pdfty-bench/src/accepted.rs for the format. Files are named as the reports name
+# them, relative to their corpus.
+
+# Common Crawl: substitute fonts, checked with `compare --reference-fonts`.
+0000094.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000177.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000177.pdf 12 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000194.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000240.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000331.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000331.pdf 29 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000348.pdf 16 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000431.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000431.pdf 2 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000537.pdf 2 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000537.pdf 3 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000561.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000561.pdf 2 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000561.pdf 4 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000653.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000653.pdf 1 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000893.pdf 0 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000893.pdf 2 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+0000893.pdf 3 | a font the file does not embed: MuPDF draws it with URW's base 35, which pdfty cannot bundle under the AGPL, and the page passes when given those fonts
+
+# Common Crawl: press profiles, checked against LittleCMS and Poppler.
+0000004.pdf 0 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000190.pdf 0 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000190.pdf 2 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000190.pdf 3 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000224.pdf 1 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000416.pdf 0 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000795.pdf 0 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000795.pdf 1 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000851.pdf 0 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+0000991.pdf 6 | the file gives a press profile for its CMYK (an output intent or /DefaultCMYK), which MuPDF as built here ignores; without it the page passes
+
+# Common Crawl: DeviceCMYK as a press prints it, checked against Poppler, which
+# every one of these pages is closer to than with plain arithmetic.
+0000018.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000018.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000092.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000157.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000169.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000175.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000206.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000206.pdf 4 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000206.pdf 7 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000257.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000405.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000469.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000501.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000501.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000502.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000502.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000510.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000568.pdf 39 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000587.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000587.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000612.pdf 16 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000612.pdf 31 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000682.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000688.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000707.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000734.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000734.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000744.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000744.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000812.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000861.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000912.pdf 5 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000939.pdf 0 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000939.pdf 1 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF
+0000943.pdf 14 | CMYK without a profile: drawn in press colors as PDFium has them and shapes as MuPDF has them, so it matches neither whole; with plain arithmetic it matches MuPDF

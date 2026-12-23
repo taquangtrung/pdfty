@@ -1,0 +1,2 @@
+[alias]
+pdfty-bench = "run --release --package pdfty-bench --"
